@@ -1,6 +1,18 @@
-# WayDoc Govt — AI Portal Guide & Form Assistant (Chrome Extension)
+<p align="center">
+  <img src="./extension/icons/icon128.png" alt="WayDoc Govt Logo" width="96" height="96" />
+</p>
 
-Navigate **any** government website step-by-step with **Groq AI**, glowing on-screen button spotlights, automatic website-language instructions (e.g. **Kannada**, **Hindi**, **Tamil**, **Telugu**, **English**, etc.), language-switcher guidance, and safe local form auto-fill.
+<h1 align="center">WayDoc Govt — AI Portal Guide &amp; Form Assistant</h1>
+
+<p align="center">
+  Navigate <strong>any</strong> government website step-by-step with <strong>Groq AI</strong>, glowing on-screen button spotlights, automatic website-language instructions (Kannada, Hindi, Tamil, Telugu, English &amp; more), and safe local form auto-fill.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TEJAS-creator/WayDoc-Govt/releases/latest/download/waydoc-govt.zip">
+    <img src="https://img.shields.io/badge/Download-waydoc--govt.zip-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download WayDoc Govt Chrome Extension" />
+  </a>
+</p>
 
 > **No API keys are hardcoded.** Secrets live only in your local `.env` file (gitignored) or inside your browser's local `chrome.storage.local` if you choose Direct Mode.
 

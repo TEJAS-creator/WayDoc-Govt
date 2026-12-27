@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://waydoc.vercel.app/">
+    <img src="https://img.shields.io/badge/Visit-Website-0f172a?style=for-the-badge&logo=vercel&logoColor=white" alt="Visit WayDoc Govt Website" />
+  </a>
+  &nbsp;
   <a href="https://github.com/TEJAS-creator/WayDoc-Govt/releases/latest/download/waydoc-govt.zip">
     <img src="https://img.shields.io/badge/Download-waydoc--govt.zip-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download WayDoc Govt Chrome Extension" />
   </a>

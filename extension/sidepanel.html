@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WayDoc Govt — AI Portal Guide &amp; Form Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="ambient-glow ambient-emerald" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-amber" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- Ultra-Compact Top Bar (shown whenever steps are active — only Question + Language!) -->
+      <div id="compactGuideBar" class="compact-guide-bar hidden" aria-label="Active guide summary">
+        <button
+          id="compactQuestionBtn"
+          type="button"
+          class="compact-question"
+          title="Click to edit question or open menu"
+        >
+          <span id="compactQuestionText" class="compact-question-text">Guide</span>
+        </button>
+        <span id="compactLangBadge" class="compact-lang-badge">English</span>
+        <button
+          id="toggleExpandBtn"
+          type="button"
+          class="compact-icon-btn"
+          title="Show/hide controls & tabs"
+          aria-label="Toggle controls"
+        >
+          ⋯
+        </button>
+        <button
+          id="compactCloseBtn"
+          type="button"
+          class="compact-icon-btn"
+          title="Close guide"
+          aria-label="Close guide"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5L4.5 5.6V11.2C4.5 16.05 7.7 20.52 12 21.8C16.3 20.52 19.5 16.05 19.5 11.2V5.6L12 2.5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8.8 12.2L11 14.4L15.4 9.7"
+                stroke="#34d399"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">WayDoc <span>Govt</span></h1>
+            <p class="brand-subtitle">AI portal guide &amp; form helper</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button
+            id="aiStatusBtn"
+            type="button"
+            class="status-chip status-idle"
+            title="Configure Groq AI settings"
+          >
+            <span class="status-dot"></span>
+            <span id="statusLabel">Groq</span>
+          </button>
+          <button
+            id="openSettingsBtn"
+            type="button"
+            class="icon-btn"
+            title="AI Settings"
+            aria-label="Open AI Settings"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c0 .66.39 1.26 1 1.51.31.13.65.19 1 .19H21a2 2 0 110 4h-.09c-.66 0-1.26.39-1.51 1z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Site Card -->
+      <section class="glass-card site-card" aria-label="Active website">
+        <div class="site-meta">
+          <div class="site-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7" />
+              <path d="M3.6 9.5H20.4M3.6 14.5H20.4" stroke="currentColor" stroke-width="1.5" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="site-info">
+            <div id="siteTitle" class="site-title">Detecting active page…</div>
+            <div id="siteUrl" class="site-url">Open any government portal to begin</div>
+          </div>
+          <button
+            id="scanBtn"
+            type="button"
+            class="btn btn-ghost btn-sm scan-compact-btn"
+            title="Scan current page"
+          >
+            <svg class="btn-icon scan-icon" width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="scanBtnLabel">Scan</span>
+          </button>
+          <button
+            id="clearHighlightBtn"
+            type="button"
+            class="btn btn-ghost btn-icon-only hidden"
+            title="Clear spotlight on page"
+            aria-label="Clear spotlight on page"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="site-bottom-row">
+          <div id="detectedLangPill" class="lang-pill" title="Detected website language">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <span id="detectedLangText">Auto-detect</span>
+          </div>
+
+          <select
+            id="responseLangSelect"
+            class="lang-select"
+            aria-label="Instruction language"
+            title="Choose language for AI instructions"
+          >
+            <option value="auto">Auto (Page Lang)</option>
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="gu">ગુજરાતી (Gujarati)</option>
+            <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            <option value="ur">اردو (Urdu)</option>
+          </select>
+        </div>
+
+        <!-- Compact Controls: Full Desktop Fit + Auto-Guide + Zoom -->
+        <div class="fit-bar" aria-label="View and auto-guide controls">
+          <div class="fit-pills">
+            <button
+              id="desktopFitToggle"
+              type="button"
+              class="fit-toggle active"
+              title="Auto-fits the full desktop website beside the sidebar (restores 100% when closed)"
+            >
+              <span id="desktopFitLabel">Full View</span>
+            </button>
+            <button
+              id="autoGuideToggle"
+              type="button"
+              class="fit-toggle active"
+              title="Automatically scans new pages after you click a button and continues your step-by-step guide"
+            >
+              <span id="autoGuideLabel">Auto · On</span>
+            </button>
+          </div>
+
+          <div class="zoom-stepper">
+            <button id="zoomOutBtn" type="button" class="zoom-btn" title="Zoom out website" aria-label="Zoom out">−</button>
+            <span id="zoomValueText" class="zoom-value">100%</span>
+            <button id="zoomInBtn" type="button" class="zoom-btn" title="Zoom in website" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div id="bannerAlert" class="banner-alert hidden" role="alert"></div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tab-bar" role="tablist" aria-label="Assistant views">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-guide"
+          id="tab-guide"
+          class="tab-btn active"
+          data-tab="guide"
+        >
+          <span>AI Guide</span>
+          <span id="guideBadge" class="tab-badge hidden">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-forms"
+          id="tab-forms"
+          class="tab-btn"
+          data-tab="forms"
+        >
+          <span>Form Helper</span>
+          <span id="formsBadge" class="tab-badge hidden">0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-profile"
+          id="tab-profile"
+          class="tab-btn"
+          data-tab="profile"
+        >
+          <span>My Profile</span>
+        </button>
+      </nav>
+
+      <!-- Main Scrollable Content -->
+      <main class="main-content">
+        <!-- TAB 1: AI GUIDE -->
+        <section id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" class="tab-panel active">
+          <!-- Active Goal Auto-Continue Pill (shown after user asks a question) -->
+          <div id="activeGoalBanner" class="active-goal-bar hidden">
+            <span class="active-goal-dot" aria-hidden="true"></span>
+            <span id="activeGoalText" class="active-goal-text"></span>
+            <button id="stopGoalBtn" type="button" class="active-goal-stop" title="Stop auto-guiding this goal">Stop</button>
+          </div>
+
+          <!-- Prompt Composer Card -->
+          <div class="glass-card prompt-card">
+            <div class="prompt-header">
+              <div class="prompt-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2.8l2.1 5.3L19.4 10l-5.3 2.1L12 17.4l-2.1-5.3L4.6 10l5.3-1.9L12 2.8z"
+                    stroke="#34d399"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M18.5 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="#fbbf24" />
+                </svg>
+                <span>What do you want to do here?</span>
+              </div>
+              <span class="mini-pill">Groq AI</span>
+            </div>
+
+            <textarea
+              id="promptInput"
+              class="prompt-input"
+              rows="2"
+              placeholder="e.g., How do I apply for a fresh passport? or Fill this form for me..."
+            ></textarea>
+
+            <div class="prompt-chips">
+              <button type="button" class="prompt-chip" data-prompt="How do I apply step by step on this website?">
+                How do I apply?
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="How do I track my application status here?">
+                Track status
+              </button>
+              <button type="button" class="prompt-chip" data-prompt="Guide me through filling this form safely.">
+                Fill form guide
+              </button>
+              <button type="button" class="prompt-chip chip-lang-prompt" data-prompt="How do I change the language of this website?">
+                Change language
+              </button>
+            </div>
+
+            <button id="askAiBtn" type="button" class="btn btn-primary btn-block">
+              <svg class="btn-icon scan-icon" width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span id="askAiBtnLabel">Guide Me Step by Step</span>
+            </button>
+          </div>
+
+          <!-- Language Switcher Card (shown when detected or returned by AI) -->
+          <div id="langSwitchCard" class="glass-card lang-switch-card hidden">
+            <div class="lang-switch-head">
+              <span class="lang-switch-title">🌐 Website Language Guide</span>
+              <button id="highlightLangBtn" type="button" class="highlight-btn hidden">
+                Highlight Switcher
+              </button>
+            </div>
+            <p id="langSwitchText" class="lang-switch-text"></p>
+          </div>
+
+          <!-- Step-by-Step AI Walkthrough Player -->
+          <div id="walkthroughCard" class="glass-card walkthrough-card hidden">
+            <div class="walkthrough-head">
+              <div>
+                <div class="walkthrough-meta">
+                  <span id="stepProgressText" class="step-progress-pill">Step 1 of 1</span>
+                  <span id="responseLangChip" class="chip chip-emerald">English</span>
+                </div>
+                <p id="walkthroughSummary" class="walkthrough-summary"></p>
+              </div>
+              <button id="clearGuideBtn" type="button" class="icon-close" title="Clear steps" aria-label="Clear steps">
+                ×
+              </button>
+            </div>
+
+            <div class="progress-track">
+              <div id="walkthroughProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+
+            <!-- Contextual Quick Choice Card (kept INSIDE walkthrough so it is never scrolled off-screen!) -->
+            <div id="choiceCard" class="choice-card-inline hidden">
+              <div class="choice-question" id="choiceQuestion">Do you already have an account?</div>
+              <div id="choiceButtons" class="choice-buttons"></div>
+            </div>
+
+            <div id="stepsList" class="steps-list"></div>
+          </div>
+
+          <!-- Subtle stats row once scanned -->
+          <div id="scanStats" class="scan-stats hidden">
+            <div class="stat-pill">
+              <span id="statHeadings" class="stat-value">0</span>
+              <span class="stat-label">headings</span>
+            </div>
+            <div class="stat-pill">
+              <span id="statActions" class="stat-value">0</span>
+              <span class="stat-label">actions</span>
+            </div>
+            <div class="stat-pill">
+              <span id="statFields" class="stat-value">0</span>
+              <span class="stat-label">fields</span>
+            </div>
+          </div>
+
+          <!-- Collapsible Manual Actions List -->
+          <details id="actionsBox" class="glass-card outline-box">
+            <summary class="outline-summary">
+              <span>All Detected Buttons &amp; Links</span>
+              <span id="actionCountHint" class="mini-pill">0</span>
+            </summary>
+            <div class="actions-drawer-body">
+              <div id="actionFilterRow" class="filter-row hidden">
+                <button type="button" class="filter-chip active" data-filter="all">All</button>
+                <button type="button" class="filter-chip" data-filter="key">Key Steps</button>
+                <button type="button" class="filter-chip" data-filter="Language">Language</button>
+                <button type="button" class="filter-chip" data-filter="Upload">Uploads</button>
+                <button type="button" class="filter-chip" data-filter="Track">Track</button>
+              </div>
+              <div id="actionsList" class="item-list">
+                <div class="empty-state compact-empty">
+                  <p class="empty-title">Not scanned yet</p>
+                  <p class="empty-desc">
+                    Ask a question above or click <strong>Scan</strong> to list every clickable button
+                    on this portal.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Collapsible Page Outline -->
+          <details id="headingsBox" class="glass-card outline-box hidden">
+            <summary class="outline-summary">
+              <span>Page Outline</span>
+              <span id="headingsCountPill" class="mini-pill">0</span>
+            </summary>
+            <ul id="headingsList" class="headings-list"></ul>
+          </details>
+        </section>
+
+        <!-- TAB 2: FORM HELPER -->
+        <section id="panel-forms" role="tabpanel" aria-labelledby="tab-forms" class="tab-panel">
+          <div id="formSummaryBar" class="glass-card summary-bar hidden">
+            <div id="formCountBadge" class="count-badge badge-neutral">
+              Scan a page to inspect form fields
+            </div>
+            <div class="summary-actions">
+              <button id="previewFillBtn" type="button" class="btn btn-emerald btn-block">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3l1.9 4.7L18.5 9.5l-4.6 1.8L12 16l-1.9-4.7L5.5 9.5l4.6-1.8L12 3z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M5 19h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                Preview &amp; Auto-Fill Page
+              </button>
+            </div>
+            <p class="safety-note">
+              Never auto-submits forms. Sensitive fields (OTP, CAPTCHA, passwords, file uploads) are
+              always left for manual entry.
+            </p>
+          </div>
+
+          <div id="fillPreviewCard" class="glass-card preview-card hidden">
+            <div class="preview-header">
+              <div>
+                <h3 class="preview-title">Review Auto-Fill Changes</h3>
+                <p id="previewSubtitle" class="preview-subtitle">
+                  Uncheck any field you do not want filled.
+                </p>
+              </div>
+              <button id="closePreviewBtn" type="button" class="icon-close" aria-label="Close preview">
+                ×
+              </button>
+            </div>
+            <div id="previewItems" class="preview-items"></div>
+            <div class="preview-footer">
+              <button id="cancelFillBtn" type="button" class="btn btn-ghost">Cancel</button>
+              <button id="confirmFillBtn" type="button" class="btn btn-emerald">
+                Fill Selected (<span id="selectedFillCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Detected Form Fields</h2>
+            <span id="fieldCountHint" class="section-hint"></span>
+          </div>
+
+          <div id="fieldsList" class="item-list">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+              </div>
+              <p class="empty-title">No form scanned yet</p>
+              <p class="empty-desc">
+                Click <strong>Scan</strong> on any application form to map fields to your saved
+                citizen profile.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: MY PROFILE -->
+        <section id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" class="tab-panel">
+          <div class="glass-card privacy-card">
+            <div class="privacy-top">
+              <div class="privacy-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+                  <path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>Local-Only Storage</span>
+              </div>
+              <span id="profileCompletionText" class="completion-text">0/11 saved</span>
+            </div>
+            <p class="privacy-desc">
+              Saved strictly inside Chrome on this device. Never uploaded automatically anywhere.
+            </p>
+            <div class="progress-track">
+              <div id="profileProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <form id="profileForm" class="profile-form" autocomplete="off">
+            <div class="glass-card form-section">
+              <h3 class="group-title">Personal Details</h3>
+              <div class="form-group">
+                <label for="prof-fullName">Full Name</label>
+                <input id="prof-fullName" name="fullName" type="text" placeholder="e.g. Anup Sharma" />
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-dob">Date of Birth</label>
+                  <input id="prof-dob" name="dob" type="date" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-gender">Gender</label>
+                  <select id="prof-gender" name="gender">
+                    <option value="">Select…</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other / Transgender</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="prof-parentName">Father's / Mother's Name</label>
+                <input id="prof-parentName" name="parentName" type="text" placeholder="Parent or guardian full name" />
+              </div>
+            </div>
+
+            <div class="glass-card form-section">
+              <h3 class="group-title">Contact Details</h3>
+              <div class="form-group">
+                <label for="prof-email">Email</label>
+                <input id="prof-email" name="email" type="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="prof-mobile">Mobile Number</label>
+                <input id="prof-mobile" name="mobile" type="tel" placeholder="10-digit mobile number" />
+              </div>
+            </div>
+
+            <div class="glass-card form-section">
+              <h3 class="group-title">Address</h3>
+              <div class="form-group">
+                <label for="prof-address">Full Address</label>
+                <textarea
+                  id="prof-address"
+                  name="address"
+                  rows="2"
+                  placeholder="House/Flat no., street, locality, landmark"
+                ></textarea>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-city">City</label>
+                  <input id="prof-city" name="city" type="text" placeholder="City / Town" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-district">District</label>
+                  <input id="prof-district" name="district" type="text" placeholder="District" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prof-state">State</label>
+                  <input id="prof-state" name="state" type="text" placeholder="State / UT" />
+                </div>
+                <div class="form-group">
+                  <label for="prof-pinCode">PIN Code</label>
+                  <input id="prof-pinCode" name="pinCode" type="text" inputmode="numeric" placeholder="e.g. 560001" />
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button id="saveProfileBtn" type="submit" class="btn btn-primary btn-block">
+                Save Profile
+              </button>
+              <button id="clearProfileBtn" type="button" class="btn btn-ghost">Clear</button>
+            </div>
+
+            <div id="clearConfirmBar" class="clear-confirm hidden">
+              <span>Remove all saved profile data from Chrome?</span>
+              <div class="clear-confirm-btns">
+                <button id="cancelClearBtn" type="button" class="btn btn-ghost btn-sm">Keep</button>
+                <button id="confirmClearBtn" type="button" class="btn btn-danger btn-sm">Delete</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <!-- Footer Share & Quick Help -->
+      <footer class="app-footer">
+        <button
+          id="shareExtensionBtn"
+          type="button"
+          class="handoff-btn"
+          title="Copy share message for WayDoc Govt"
+        >
+          <span>Helpful? <strong>Share WayDoc Govt</strong></span>
+          <span class="handoff-arrow" aria-hidden="true">↗</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- AI Settings Modal -->
+    <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="glass-card modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="settingsTitle" class="modal-title">Groq AI Settings</h2>
+            <p class="modal-sub">No API key is hardcoded. Use <code>.env</code> proxy or save a local key.</p>
+          </div>
+          <button id="closeSettingsBtn" type="button" class="icon-close" aria-label="Close settings">×</button>
+        </div>
+
+        <div id="aiConnectionCard" class="conn-box">
+          <div id="aiConnStatusText" class="conn-text">Checking connection…</div>
+        </div>
+
+        <form id="aiSettingsForm" class="settings-form" autocomplete="off">
+          <div class="form-group">
+            <label for="ai-groqKey">
+              Groq API Key (Free &amp; Instant —
+              <a
+                href="https://console.groq.com/keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--emerald, #34d399); text-decoration: underline;"
+              >Get free key ↗</a>)
+            </label>
+            <input id="ai-groqKey" type="password" placeholder="gsk_... (stored strictly in Chrome)" />
+            <span class="field-hint">Stored locally in <code>chrome.storage.local</code>. Leave blank if using a proxy server.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="ai-model">Groq Model</label>
+            <select id="ai-model">
+              <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b (Lowest Tokens &amp; Multilingual)</option>
+              <option value="openai/gpt-oss-20b">openai/gpt-oss-20b (Fast Reasoning Fallback)</option>
+              <option value="openai/gpt-oss-120b">openai/gpt-oss-120b (Deep Reasoning)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ai-proxyUrl">Proxy Server URL (Optional / Self-Hosted)</label>
+            <input id="ai-proxyUrl" type="url" placeholder="http://localhost:8787" />
+            <span class="field-hint">For local <code>.env</code> proxy (<code>npm start</code>) or your own hosted WayDoc proxy.</span>
+          </div>
+
+          <div id="settingsTestResult" class="banner-alert hidden"></div>
+
+          <div class="modal-footer">
+            <button id="testAiBtn" type="button" class="btn btn-ghost">Test Connection</button>
+            <button id="saveAiBtn" type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

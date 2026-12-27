@@ -1,0 +1,13 @@
+{
+  "name": "waydoc-govt-extension",
+  "version": "2.0.0",
+  "description": "WayDoc Govt Chrome Extension (Manifest V3) with Groq AI step-by-step portal guidance, multilingual instructions, and safe form auto-fill.",
+  "private": true,
+  "scripts": {
+    "start": "node server/groq-proxy.js",
+    "check": "node --check server/groq-proxy.js && node --check extension/background.js && node --check extension/content.js && node --check extension/sidepanel.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

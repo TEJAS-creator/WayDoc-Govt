@@ -1,0 +1,95 @@
+Create a standalone Google Chrome Extension (Manifest V3) inside a new `/extension` folder for **WayDoc Govt** ("Your way through govt documents") focused on **navigating government websites and filling out forms**.
+
+1. Folder structure:
+   - `/extension/manifest.json`
+   - `/extension/background.js` (opens Side Panel on icon click and relays messages between sidepanel and content script)
+   - `/extension/content.js` (reads the active government webpage DOM: visible headings, buttons, links, form fields/labels, and highlights elements on the page)
+   - `/extension/sidepanel.html`
+   - `/extension/sidepanel.css` (clean dark glassmorphic UI matching WayDoc Govt: deep charcoal background, subtle borders, emerald for ready/filled, amber for missing/attention)
+   - `/extension/sidepanel.js`
+
+2. Manifest V3 configuration (`manifest.json`):
+   - `manifest_version`: 3
+   - `name`: "WayDoc Govt — Portal Guide & Form Assistant"
+   - `description`: "Navigate government portals step-by-step, highlight what to click next, and auto-fill forms safely."
+   - `permissions`: `["sidePanel", "activeTab", "scripting", "storage"]`
+   - `host_permissions`: `["<all_urls>"]`
+   - `side_panel`: `{ "default_path": "sidepanel.html" }`
+   - `background`: `{ "service_worker": "background.js" }`
+   - `content_scripts`: inject `content.js` on `<all_urls>` at `document_idle`
+   - `action`: `{ "default_title": "Open WayDoc Govt Guide" }`
+
+3. In `background.js`:
+   - Set `chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true })`.
+
+
+
+
+
+
+
+
+Chrome Side-Panel Extension that actually reads government websites, guides the user step-by-step through navigating the portal, highlights what to click next, and helps auto-fill confusing forms (with a simple link back to your WayDoc Govt website).
+
+
+
+Build the portal navigation and DOM-highlighting engine in `/extension/content.js` and connect it to `/extension/sidepanel.html` + `/extension/sidepanel.js`.
+
+Features:
+1. **Scan Current Page (`content.js`):**
+   - Extract a clean, lightweight snapshot of the active webpage:
+     - Page title & URL
+     - Main headings (`h1`, `h2`, `h3`)
+     - Key clickable actions/links/buttons (text + a reliable selector/index)
+     - All visible form fields (`input`, `select`, `textarea`) with their associated `<label>`, `placeholder`, `name`, `type`, and current value (empty or filled).
+   - Return this snapshot when the side panel clicks **"Scan This Page"**.
+
+2. **Visual Element Spotlight (`content.js`):**
+   - Add a `highlightElement(targetIndex)` handler that scrolls the element smoothly into view and wraps it in a clean glowing amber/emerald outline + floating tooltip (e.g., `"Click here next"` or `"Fill this field"`).
+   - Auto-remove the previous highlight before adding a new one.
+
+3. **Guided Navigation UI (`sidepanel.html` + `sidepanel.js`):**
+   - Show the current site title/URL and a **`Scan This Page`** button.
+   - Display a **`Where to Click / Next Steps`** list of detected key portal actions (e.g., *Apply Online*, *Track Status*, *Upload Document*, *Proceed*), each with a **`Highlight on Page`** button that spotlights it directly on the live website.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Add a **Safe Auto-Fill Profile** and **Form Field Mapper** to `/extension/sidepanel.html`, `/extension/sidepanel.js`, and `/extension/content.js`, plus a clean link back to the **WayDoc Govt** website.
+
+1. **Saved Citizen Profile (stored locally in `chrome.storage.local`):**
+   - Add a clean **My Profile** tab inside the side panel where the user can save common form details once (stored strictly locally in Chrome, never uploaded automatically):
+     - Full Name, Date of Birth, Gender
+     - Father's / Mother's Name
+     - Email, Mobile Number
+     - Full Address, City, District, State, PIN Code
+   - Provide a **Save Profile** button.
+
+2. **One-Click Smart Form Fill (`content.js` + `sidepanel.js`):**
+   - On the **Form Helper** tab, list all empty/detected fields from the current page.
+   - Match common field labels/names/placeholders to the saved profile (e.g., `full name` / `applicant_name` → Full Name, `dob` / `birth` → Date of Birth, `mobile` / `phone` → Mobile Number, `pincode` / `zip` → PIN Code, `address` → Full Address).
+   - Include a **`Preview & Auto-Fill Page`** button that fills ONLY the matched visible fields, triggers proper `input` and `change` events (so React/Angular/ASP.NET government forms register the values), highlights newly filled fields briefly in emerald, and **never** auto-submits the form.
+   - Show a small count badge: e.g., `6 fields filled · 2 need your attention`.
+
+3. **Website Handoff Link (`href`):**
+   - Add a clean footer button at the bottom of the side panel:
+     - **`Need to check required docs? Open WayDoc Govt ↗`**
+     - `<a href="http://localhost:3000/workspace" target="_blank" rel="noopener noreferrer">` (use a single `WEB_APP_URL` constant at the top of `sidepanel.js` so your friend can easily change it to your live URL later).
+
+
+
+
+
+
+
+
+

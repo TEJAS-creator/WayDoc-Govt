@@ -20,6 +20,10 @@
 
 > **No API keys are hardcoded.** Secrets live only in your local `.env` file (gitignored) or inside your browser's local `chrome.storage.local` if you choose Direct Mode.
 
+<p align="center">
+  <img src="./assets/waydoc-extension-preview.jpg" alt="WayDoc Govt Chrome Extension Side Panel Preview" width="360" />
+</p>
+
 ---
 
 ## Download & Install (For Users — 1 Minute)
